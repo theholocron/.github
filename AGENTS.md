@@ -9,7 +9,7 @@ read the same rules. Put durable, repo-wide agent guidance here.
 ## What this repo is
 
 Org-level community health files for the `theholocron` org (issue templates, CODEOWNERS, labeler, contributing and
-security policy, the org profile). It no longer hosts reusable workflows, composite actions or workflow starters:
+security policy, the org profile). It no longer holds reusable workflows, composite actions or workflow starters:
 those live in `theholocron/holocron` and are called at `@ci-v1` (holocron#2923 deleted the frozen copies here).
 Do not add a reusable workflow or action to this repo.
 
@@ -51,7 +51,7 @@ This repo uses `holocron.config.json` (not `.ts`) because it has no
 This repo's config uses `"preset": "balanced"` because it has no test or build
 workflows of its own.
 
-## Workflow
+## Working in this repo
 
 - Conventional Commit types for this repo: `ci:` for workflow changes, `docs:`
   for community health files, `chore:` for maintenance.
@@ -62,7 +62,7 @@ workflows of its own.
 - `pnpm lint` runs `yamllint` on workflow files.
 - Branch protection on `main` requires the PR to pass CI before merge.
 
-## Releases
+## Releasing this repo
 
 This repo has no npm publish step; `tag.yml` cuts its tags and releases.
 
