@@ -2,7 +2,9 @@
 # Source:  theholocron/holocron · cli/astromech/src/generators/github-action-reusable-workflows/github-action-reusable-workflows.ts
 # Tool:    holocron sync github
 # Changes: edit source in theholocron/holocron
-name: Sync Issues
+name: sync-issues
+
+run-name: "${{ github.event_name == 'workflow_dispatch' && 'Sync Issues (manual)' || github.event_name == 'schedule' && 'Sync Issues (scheduled)' || 'Sync Issues' }}"
 
 on: # yamllint disable-line rule:truthy
   schedule:
@@ -15,6 +17,6 @@ permissions:
 
 jobs:
   sync-issues:
-    name: Sync Issues
-    uses: theholocron/.github/.github/workflows/sync-issues.yml@main
+    name: sync-issues
+    uses: theholocron/holocron/.github/workflows/sync-issues.yml@ci-v1
     secrets: inherit

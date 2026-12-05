@@ -1,8 +1,10 @@
 # AUTO-GENERATED — do not edit in theholocron/.github directly.
-# Source:  theholocron/holocron · packages/astromech/src/reusable.ts
-# Tool:    holocron sync-github
+# Source:  theholocron/holocron · cli/astromech/src/generators/github-action-reusable-workflows/github-action-reusable-workflows.ts
+# Tool:    holocron sync github
 # Changes: edit source in theholocron/holocron
-name: Release
+name: release
+
+run-name: "${{ github.event_name == 'workflow_dispatch' && 'Release (manual)' || 'Release' }}"
 
 on: # yamllint disable-line rule:truthy
   push:
@@ -32,7 +34,8 @@ concurrency:
 
 jobs:
   release:
-    uses: theholocron/.github/.github/workflows/release.yml@main
+    name: release
+    uses: theholocron/holocron/.github/workflows/release.yml@ci-v1
     with:
       dry-run: ${{ inputs.dry_run == true }}
     secrets: inherit

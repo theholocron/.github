@@ -1,8 +1,10 @@
 # AUTO-GENERATED — do not edit in theholocron/.github directly.
-# Source:  theholocron/holocron · packages/astromech/src/reusable.ts
-# Tool:    holocron sync-github
+# Source:  theholocron/holocron · cli/astromech/src/generators/github-action-reusable-workflows/github-action-reusable-workflows.ts
+# Tool:    holocron sync github
 # Changes: edit source in theholocron/holocron
-name: Typecheck
+name: typecheck
+
+run-name: "${{ (github.event_name == 'pull_request' || github.event_name == 'pull_request_target') && format('Typecheck: {0}', github.event.pull_request.title) || 'Typecheck' }}"
 
 on: # yamllint disable-line rule:truthy
   push:
@@ -18,6 +20,6 @@ permissions:
 
 jobs:
   typecheck:
-    name: Typecheck
-    uses: theholocron/.github/.github/workflows/typecheck.yml@main
+    name: typecheck
+    uses: theholocron/holocron/.github/workflows/typecheck.yml@ci-v1
     secrets: inherit
