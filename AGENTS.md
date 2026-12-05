@@ -19,32 +19,32 @@ Do not add a reusable workflow or action to this repo.
 
 Everything in this repo is hand-maintained.
 
-| Path | Owned here? | Source |
-|---|---|---|
-| `.github/ISSUE_TEMPLATE/` | Yes | Hand-maintained here |
-| `.github/pull_request_template.md` | Yes | Hand-maintained here |
-| `.github/CODEOWNERS` | Yes | Hand-maintained here |
-| `.github/labeler.yml` | Yes | Hand-maintained here |
-| `.github/dependabot.yml` | Yes | Hand-maintained here |
-| `.github/CONTRIBUTING.md` | Yes | Hand-maintained here |
-| `.github/CODE_OF_CONDUCT.md` | Yes | Hand-maintained here |
-| `.github/SECURITY.md` | Yes | Hand-maintained here |
-| `.github/GOVERNANCE.md` | Yes | Hand-maintained here |
-| `.github/SUPPORT.md` | Yes | Hand-maintained here |
-| `.github/FUNDING.yml` | Yes | Hand-maintained here |
-| `profile/` | Yes | Hand-maintained here |
-| `.alexignore` | Yes | Hand-maintained here |
-| `.alexrc.json` | Yes | Hand-maintained here — keep in sync with org standard; no `package.json` so `holocron setup` cannot run here |
-| `.editorconfig` | Yes | Hand-maintained here |
-| `.editorconfig-checker.json` | Yes | Hand-maintained here — keep in sync with org standard; no `package.json` so `holocron setup` cannot run here |
-| `.gitattributes` | Yes | Hand-maintained here |
-| `.gitignore` | Yes | Hand-maintained here |
-| `AGENTS.md` | Yes | Hand-maintained here |
-| `holocron.config.json` | Yes | Hand-maintained here |
-| `LICENSE` | Yes | Hand-maintained here |
-| `README.md` | Yes | Hand-maintained here |
-| `yamllint.config.yml` | Yes | Hand-maintained here |
-| `.github/workflows/tag.yml` | Yes | Release Please for this repo's own releases; it calls no file hosted here |
+| Path                               | Owned here? | Source                                                                                                       |
+| ---------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------ |
+| `.github/ISSUE_TEMPLATE/`          | Yes         | Hand-maintained here                                                                                         |
+| `.github/pull_request_template.md` | Yes         | Hand-maintained here                                                                                         |
+| `.github/CODEOWNERS`               | Yes         | Hand-maintained here                                                                                         |
+| `.github/labeler.yml`              | Yes         | Hand-maintained here                                                                                         |
+| `.github/dependabot.yml`           | Yes         | Hand-maintained here                                                                                         |
+| `.github/CONTRIBUTING.md`          | Yes         | Hand-maintained here                                                                                         |
+| `.github/CODE_OF_CONDUCT.md`       | Yes         | Hand-maintained here                                                                                         |
+| `.github/SECURITY.md`              | Yes         | Hand-maintained here                                                                                         |
+| `.github/GOVERNANCE.md`            | Yes         | Hand-maintained here                                                                                         |
+| `.github/SUPPORT.md`               | Yes         | Hand-maintained here                                                                                         |
+| `.github/FUNDING.yml`              | Yes         | Hand-maintained here                                                                                         |
+| `profile/`                         | Yes         | Hand-maintained here                                                                                         |
+| `.alexignore`                      | Yes         | Hand-maintained here                                                                                         |
+| `.alexrc.json`                     | Yes         | Hand-maintained here — keep in sync with org standard; no `package.json` so `holocron setup` cannot run here |
+| `.editorconfig`                    | Yes         | Hand-maintained here                                                                                         |
+| `.editorconfig-checker.json`       | Yes         | Hand-maintained here — keep in sync with org standard; no `package.json` so `holocron setup` cannot run here |
+| `.gitattributes`                   | Yes         | Hand-maintained here                                                                                         |
+| `.gitignore`                       | Yes         | Hand-maintained here                                                                                         |
+| `AGENTS.md`                        | Yes         | Hand-maintained here                                                                                         |
+| `holocron.config.json`             | Yes         | Hand-maintained here                                                                                         |
+| `LICENSE`                          | Yes         | Hand-maintained here                                                                                         |
+| `README.md`                        | Yes         | Hand-maintained here                                                                                         |
+| `yamllint.config.yml`              | Yes         | Hand-maintained here                                                                                         |
+| `.github/workflows/tag.yml`        | Yes         | Release Please for this repo's own releases; it calls no file hosted here                                    |
 
 ## `holocron.config.json`
 
