@@ -1,6 +1,6 @@
 {
   "name": ".github",
-  "description": "Org-level community health files, reusable CI workflows, and workflow templates.",
+  "description": "Org-level community health files.",
   "repo": {
     "name": "theholocron/.github",
     "teams": [
