@@ -2,7 +2,9 @@
 # Source:  theholocron/holocron · cli/astromech/src/generators/github-action-reusable-workflows/github-action-reusable-workflows.ts
 # Tool:    holocron sync github
 # Changes: edit source in theholocron/holocron
-name: Platform
+name: remind-doctor
+
+run-name: "${{ github.event_name == 'workflow_dispatch' && 'Remind Doctor (manual)' || github.event_name == 'schedule' && 'Remind Doctor (scheduled)' || 'Remind Doctor' }}"
 
 on: # yamllint disable-line rule:truthy
   schedule:
@@ -12,7 +14,7 @@ on: # yamllint disable-line rule:truthy
 permissions: {}
 
 jobs:
-  doctor-reminder:
-    name: Doctor reminder
-    uses: theholocron/.github/.github/workflows/remind-doctor.yml@main
+  remind-doctor:
+    name: remind-doctor
+    uses: theholocron/holocron/.github/workflows/remind-doctor.yml@ci-v1
     secrets: inherit

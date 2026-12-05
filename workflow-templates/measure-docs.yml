@@ -2,7 +2,9 @@
 # Source:  theholocron/holocron · cli/astromech/src/generators/github-action-reusable-workflows/github-action-reusable-workflows.ts
 # Tool:    holocron sync github
 # Changes: edit source in theholocron/holocron
-name: Source Quality
+name: measure:docs
+
+run-name: "${{ (github.event_name == 'pull_request' || github.event_name == 'pull_request_target') && format('Measure Docs: {0}', github.event.pull_request.title) || 'Measure Docs' }}"
 
 on: # yamllint disable-line rule:truthy
   push:
@@ -14,7 +16,7 @@ permissions:
   id-token: write
 
 jobs:
-  docs-coverage:
-    name: Docs coverage
-    uses: theholocron/.github/.github/workflows/measure-docs.yml@main
+  measure-docs:
+    name: measure:docs
+    uses: theholocron/holocron/.github/workflows/measure-docs.yml@ci-v1
     secrets: inherit

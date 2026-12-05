@@ -1,0 +1,21 @@
+# AUTO-GENERATED — do not edit in theholocron/.github directly.
+# Source:  theholocron/holocron · cli/astromech/src/generators/github-action-reusable-workflows/github-action-reusable-workflows.ts
+# Tool:    holocron sync github
+# Changes: edit source in theholocron/holocron
+name: test:perf
+
+run-name: "${{ (github.event_name == 'pull_request' || github.event_name == 'pull_request_target') && format('Test Perf: {0}', github.event.pull_request.title) || 'Test Perf' }}"
+
+on: # yamllint disable-line rule:truthy
+  push:
+    branches: [main, alpha]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-perf:
+    name: test:perf
+    uses: theholocron/holocron/.github/workflows/test-perf.yml@ci-v1
+    secrets: inherit

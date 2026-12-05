@@ -1,0 +1,28 @@
+# AUTO-GENERATED — do not edit in theholocron/.github directly.
+# Source:  theholocron/holocron · cli/astromech/src/generators/github-action-reusable-workflows/github-action-reusable-workflows.ts
+# Tool:    holocron sync github
+# Changes: edit source in theholocron/holocron
+name: scan:code
+
+run-name: "${{ github.event_name == 'schedule' && 'Scan Code (scheduled)' || (github.event_name == 'pull_request' || github.event_name == 'pull_request_target') && format('Scan Code: {0}', github.event.pull_request.title) || 'Scan Code' }}"
+
+on: # yamllint disable-line rule:truthy
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: "0 0 * * 1"
+
+permissions:
+  actions: read
+  contents: read
+  security-events: write
+
+jobs:
+  scan-code:
+    name: scan:code
+    uses: theholocron/holocron/.github/workflows/scan-code.yml@ci-v1
+    secrets: inherit

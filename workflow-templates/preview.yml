@@ -2,7 +2,9 @@
 # Source:  theholocron/holocron · cli/astromech/src/generators/github-action-reusable-workflows/github-action-reusable-workflows.ts
 # Tool:    holocron sync github
 # Changes: edit source in theholocron/holocron
-name: Preview
+name: preview
+
+run-name: "${{ (github.event_name == 'pull_request' || github.event_name == 'pull_request_target') && format('Preview: {0}', github.event.pull_request.title) || 'Preview' }}"
 
 on: # yamllint disable-line rule:truthy
   pull_request:
@@ -19,6 +21,6 @@ permissions:
 
 jobs:
   preview:
-    name: Preview
-    uses: theholocron/.github/.github/workflows/preview.yml@main
+    name: preview
+    uses: theholocron/holocron/.github/workflows/preview.yml@ci-v1
     secrets: inherit

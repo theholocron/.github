@@ -2,20 +2,18 @@
 # Source:  theholocron/holocron · cli/astromech/src/generators/github-action-reusable-workflows/github-action-reusable-workflows.ts
 # Tool:    holocron sync github
 # Changes: edit source in theholocron/holocron
-name: Sentinel Deploy
+name: deploy-sentinel
+
+run-name: "${{ github.event_name == 'workflow_dispatch' && 'Deploy Sentinel (manual)' || 'Deploy Sentinel' }}"
 
 on: # yamllint disable-line rule:truthy
-  push:
-    branches: [main]
-    paths:
-      - "apps/sentinel/**"
   workflow_dispatch: {}
 
 permissions:
   contents: read
 
 jobs:
-  deploy:
-    name: Deploy
-    uses: theholocron/.github/.github/workflows/deploy-sentinel.yml@main
+  deploy-sentinel:
+    name: deploy-sentinel
+    uses: theholocron/holocron/.github/workflows/deploy-sentinel.yml@ci-v1
     secrets: inherit
