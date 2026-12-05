@@ -23,7 +23,8 @@
     }
   },
   "providers": {
-    "source": "github"
+    "source": "github",
+    "ci": "github"
   },
   "agent": "claude",
   "workflows": [
