@@ -1,0 +1,37 @@
+# AUTO-GENERATED — do not edit in theholocron/.github directly.
+# Source:  theholocron/holocron · cli/astromech/src/generators/github-action-reusable-workflows/github-action-reusable-workflows.ts
+# Tool:    holocron sync github
+# Changes: edit source in theholocron/holocron
+name: sync-repo
+
+run-name: "${{ github.event_name == 'workflow_dispatch' && 'Sync Repo (manual)' || 'Sync Repo' }}"
+
+on: # yamllint disable-line rule:truthy
+  push:
+    branches: [main]
+    paths:
+      - holocron.config.ts
+      - package.json
+      - pnpm-workspace.yaml
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: "Sync steps to run (default: all)"
+        type: string
+        required: false
+
+concurrency:
+  group: sync-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-repo:
+    name: sync-repo
+    uses: theholocron/holocron/.github/workflows/sync-repo.yml@ci-v1
+    with:
+      steps: ${{ inputs.steps }}
+    secrets: inherit
