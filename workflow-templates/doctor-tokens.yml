@@ -1,0 +1,21 @@
+# AUTO-GENERATED — do not edit in theholocron/.github directly.
+# Source:  theholocron/holocron · cli/astromech/src/generators/github-action-reusable-workflows/github-action-reusable-workflows.ts
+# Tool:    holocron sync github
+# Changes: edit source in theholocron/holocron
+name: doctor-tokens
+
+run-name: "${{ github.event_name == 'workflow_dispatch' && 'Doctor Tokens (manual)' || github.event_name == 'schedule' && 'Doctor Tokens (scheduled)' || 'Doctor Tokens' }}"
+
+on: # yamllint disable-line rule:truthy
+  schedule:
+    - cron: "41 6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  doctor-tokens:
+    name: doctor-tokens
+    uses: theholocron/holocron/.github/workflows/doctor-tokens.yml@ci-v1
+    secrets: inherit
