@@ -1,0 +1,24 @@
+# AUTO-GENERATED — do not edit in theholocron/.github directly.
+# Source:  theholocron/holocron · cli/astromech/src/generators/github-action-reusable-workflows/github-action-reusable-workflows.ts
+# Tool:    holocron sync github
+# Changes: edit source in theholocron/holocron
+name: deploy-main
+
+run-name: "${{ github.event_name == 'workflow_dispatch' && 'Deploy Main (manual)' || 'Deploy Main' }}"
+
+on: # yamllint disable-line rule:truthy
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-main:
+    name: deploy-main
+    uses: theholocron/holocron/.github/workflows/deploy-app.yml@ci-v1
+    with:
+      environment: preview
+      target: preview
+    secrets: inherit
